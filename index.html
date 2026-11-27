@@ -30,7 +30,10 @@
       <span id="rankTxt"></span>
     </div>
     </section>
-    <section id="buyMenu">
+    <div id="buyMenu" class="closed">
+    <span style="position:fixed;top:32.6%;left:3%;font-family: fantasy;text-shadow:rgba(35, 9, 3, 0.845) 1px 0px 5px">Background-color:</span>
+    <input type="color" id="bgColor2" oninput="changeColorBG()">
+    <input type="color" id="bgColor1" oninput="changeColorBG()">
     <input type="number" min="0" max="1000000000" id="amountBuy" placeholder="Upgrade Amount">
     <span class="priceTxt">price:</span><span class="price"></span>
     <span class="upgradeTxt">upgrade:</span><span class="upgradeNum"></span>
@@ -64,8 +67,29 @@
         <option value="character" class="selectAO">Person</option>
         <option value="cat" class="selectAO">Cat</option>
     </select>
-  </section>
-      <section id="infoMenu">
+    <img src="imgs/settingsArrow.png" id="settingsArrow">
+    
+<div class="acInfo">
+    <span>AutoClickers:</span>
+    <span id="acNum">0</span>
+    <br>
+    <span>Price:</span>
+    <span id="acPrice">0</span>
+</div>
+
+<input
+    type="number"
+    min="1"
+    max="1000000000"
+    step="1"
+    id="amountAC"
+    placeholder="Amount of AutoClickers"
+>
+
+<button type="button" id="buyAC">buy</button>
+
+  </div>
+      <section id="infoMenu" style="z-index:999;">
     <div id="copyrightTxt" class="insideInfo">
         © 2026 @web-super-coder. All Rights Reserved.
         <br>
@@ -86,9 +110,8 @@
     <button id="shopButton">SHOP</button>
     <div class="sparkle">
     </div>
-
+    <script type="module" src="index.js"></script>
   </body>
-  <script src="index.js"></script>
 </html>
 <!--  © 2026 @web-super-coder. All Rights Reserved.
 
