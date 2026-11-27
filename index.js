@@ -619,10 +619,4 @@ setInterval(function() {
     }
 }, 1000);
 
-updateACDisplay();
-clicks = 10000000;
-upgrades = 1000000;
-saveUpgrades()
-saveClicks()
-autoclickers = 1000;
 saveAC()
