@@ -1,4 +1,14 @@
-    let box = document.querySelector(".tshirtC")
+/* © 2026 @web-super-coder. All Rights Reserved.
+
+      This game contains original content created by
+      @web-super-coder, as well as certain AI-assisted
+      materials.
+
+      Original content is protected by applicable
+      copyright laws. Third-party materials remain
+      subject to their respective licenses and rights.
+*/
+let box = document.querySelector(".tshirtC")
     let count = document.querySelector(".clickCounts")
     let selectTSColor = document.getElementById("select1");
     let sparkles = document.querySelector(".sparkle")
@@ -9,9 +19,12 @@
 function addClicks(amount) {
     clicks += amount;
     totalClicks += amount;
+
+    count.textContent = m(clicks, decSettings);
+
     saveClicks();
     saveTotalClicks();
-}
+}    
     function saveTotalClicks() {
     localStorage.setItem("totalClicks", totalClicks);
 } 
@@ -34,17 +47,25 @@ function addClicks(amount) {
       function saveClicks() {
         localStorage.setItem("clicks", clicks);
       }
-      function m(n, decimals = 2) {
-    if (!Number.isFinite(n)) return "0";
+function m(n, decimals = 2) {
+    if (!Number.isFinite(Number(n))) return "0";
 
-    const suffixes = ["", "k", "M", "B", "T", "Qa", "Qi","SX","SP","Oc","No","Dc","UNDE","DUOD","TRED","QAD","QID","SXD","SPD","OCD","NOD","VIG","UVI","DVI","TVI","QaVI","QiVI","SxVI","SpVI","OcVI","NoVI","TG","QaG","QiG","SxG","SpG","OcG","NoG","QAG","QiAG","SxAG","SpAG","OcAG","NoAG","QIG","QiIG","SxIG","SpIG","OcIG","NoIG","QSG","QiSG","SxSG","SpSG","OcSG","NoSG","QPG","QiPG","SxPG","SpPG","OcPG","NoPG","QOG","QiOG","SxOG","SpOG","OcOG","NoOG","QNG","QiNG","SxNG","SpNG","OcNG","NoNG","QDG","QiDG","SxDG","SpDG","OcDG","NoDG","QUG","QiUG","SxUG","SpUG","OcUG","NoUG","QVG","QiVG","SxVG","SpVG","OcVG","NoVG","QTG","QiTG","SxTG","SpTG","OcTG","NoTG","QAG","QiAG","SxAG","SpAG","OcAG","NoAG","QIG","QiIG","SxIG","SpIG","OcIG","NoIG","QSG","QiSG","SxSG","SpSG","OcSG","NoSG","QPG","QiPG","SxPG","SpPG","OcPG","NoPG","QOG","QiOG","SxOG","SpOG","OcOG","NoOG","QNG","QiNG","SxNG","SpNG","OcNG","NoNG","QDG","QiDG","SxDG","SpDG","OcDG","NoDG","QUG","QiUG","SxUG","SpUG","OcUG","NoUG","QVG","QiVG","SxVG","SpVG","OcVG","NoVG","QTG","QiTG","SxTG","SpTG","OcTG","NoTG","QAG","QiAG","SxAG","SpAG","OcAG","NoAG","QIG","QiIG","SxIG","SpIG","OcIG","NoIG","QSG","QiSG","SxSG","SpSG","OcSG","NoSG","QPG","QiPG","SxPG","SpPG","OcPG","NoPG","QOG","QiOG","SxOG","SpOG","OcOG","NoOG","QNG","QiNG","SxNG","SpNG","OcNG","NoNG","QDG","QiDG","SxDG","SpDG","OcDG","NoDG","QUG","QiUG","SxUG","SpUG","OcUG","NoUG","QVG","QiVG","SxVG","SpVG","OcVG","NoVG","QTG","QiTG","SxTG","SpTG","OcTG","NoTG","QAG","QiAG","SxAG","SpAG","OcAG","NoAG","QIG","QiIG","SxIG","SpIG","OcIG","NoIG","QSG","QiSG","SxSG","SpSG","OcSG","NoSG"];
+    decimals = Number(decimals);
+
+    if (!Number.isFinite(decimals)) decimals = 2;
+
+    decimals = Math.max(0, Math.min(100, Math.floor(decimals)));
+    n = Number(n);
+
+    decimals = Math.max(0, Math.min(100, Math.floor(Number(decimals) || 0)));
+
+    const suffixes = ["", "k", "M", "B", "T", "Qa", "Qi", "SX", "SP", "Oc", "No", "Dc"];
 
     let tier = Math.floor(Math.log10(Math.abs(n)) / 3);
     tier = Math.max(0, Math.min(tier, suffixes.length - 1));
 
     let scaled = n / Math.pow(1000, tier);
 
-    // Prevent displaying 1000k instead of 1M
     if (Math.abs(scaled) >= 999.995 && tier < suffixes.length - 1) {
         tier++;
         scaled = n / Math.pow(1000, tier);
@@ -79,8 +100,6 @@ function addClicks(amount) {
     box.addEventListener("animationend", function () {
       box.classList.remove("shake");
 });
-    /*upgrade shop*/
-/* upgrade shop */
 const amt = document.getElementById("amountBuy");
 const price = document.querySelector(".price");
 const buyB = document.getElementById("buyButton");
@@ -88,7 +107,7 @@ const upgradeNum = document.querySelector(".upgradeNum");
 let priceMultiplier = Number(localStorage.getItem("priceMultiplier")) || 50;
 let upgrades = Number(localStorage.getItem("upgrades")) || 0;
 
-upgradeNum.textContent = upgrades;
+upgradeNum.textContent = m(upgrades,decSettings);
 amt.addEventListener("input", function () {
   if (this.value === "") return;
   if (Number(this.value) > 1000000000) {
@@ -106,15 +125,14 @@ amt.addEventListener("keydown", function(event) {
     let savedUpgrade = document.cookie
       .split("; ")
       .find(row => row.startsWith("upgrades="));
-      upgradeNum.textContent = upgrades;
+      upgradeNum.textContent = m(upgrades,decSettings);
       function saveUpgrades() {
         localStorage.setItem("upgrades", upgrades);
       }
 amt.addEventListener("input", function () {
-  price.textContent = (Number(amt.value) * priceMultiplier).toFixed(0);
-  let priceValue = Number(amt.value) * priceMultiplier;
-  var amtt = amt;
-})
+    const priceValue = Number(amt.value) * priceMultiplier;
+    price.textContent = m(priceValue, decSettings);
+});
 buyB.addEventListener("click", function () {
   const amount = Number(amt.value);
     const priceValue = Math.floor(amount * priceMultiplier);
@@ -124,10 +142,9 @@ buyB.addEventListener("click", function () {
     if (clicks >= priceValue) {
         clicks -= priceValue;
         upgrades += amount;
-        upgradeNum.textContent = upgrades;
+        upgradeNum.textContent = m(upgrades,decSettings);;
         priceMultiplier *= 1.2;
         count.textContent = clicks;
-        upgradeNum.textContent = upgrades;
         price.textContent = Math.floor(amount * priceMultiplier);
         localStorage.setItem("clicks", clicks);
         localStorage.setItem("upgrades", upgrades);
@@ -137,30 +154,11 @@ buyB.addEventListener("click", function () {
       
     }
 });
-  const shopButton = document.getElementById("shopButton");
   const buyMenu = document.getElementById("buyMenu");
   let rankTxt = document.getElementById("rankTxt")
-  shopButton.addEventListener("click", function (event) {
-      if (buyMenu.style.opacity === "0") {
-        buyMenu.style.opacity = "1";
-        buyMenu.style.pointerEvents = "auto";
-      }
-      else {
-        buyMenu.style.opacity = "0";
-        buyMenu.style.pointerEvents = "none";
-      }
-});
-const downloadButton = document.getElementById("downloadB");
-document.addEventListener("click", (e) => {
-  if (
-    !buyMenu.contains(e.target) &&
-    !shopButton.contains(e.target)
-  ) {
-    buyMenu.style.opacity = "0";
-    buyMenu.style.pointerEvents = "none";
-  }
-});
+
 /* download idea
+            const downloadButton = document.getElementById("downloadB");
     <a download="">
       <button id="downloadB">download file</button>
     </a>
@@ -189,13 +187,21 @@ downloadButton.addEventListener("click", function () {
 });
 */
 /*other stuff*/
-var Interval = window.setInterval(each, 1);
-var decSettings = 2;
+var Interval = window.setInterval(each, 50);
+var decSettings = localStorage.getItem("decimalSettings") || 2;
 function each(){
   count.textContent = m(clicks,decSettings);
-  shopButton.blur();
-  box.blur()
-  updateRank()
+  box.blur();
+  updateRank();
+  const windowWidth = window.matchMedia("(max-width: 600px)");
+  if(!windowWidth.matches) {
+  let shopButton = document.getElementById("shopButton");
+  shopButton.style.display = "none";
+}
+else {
+  let shopButton = document.getElementById("shopButton");
+  shopButton.style.display = "block"
+}
 };
 window.onload = each;
 var decs = document.getElementById("deciSettings")
@@ -205,9 +211,20 @@ decs.addEventListener("keydown", function(event) {
     amt.value = "";
   }
 });
-decs.addEventListener("input",function(event) {
-  decSettings = decs.value;
-})
+decs.addEventListener("input", function() {
+    decSettings = Math.max(0, Math.min(50, Number(decs.value) || 0));
+
+    localStorage.setItem("decimalSettings", decSettings);
+
+    const priceValue = Number(amt.value) * priceMultiplier;
+
+    price.textContent = m(priceValue, decSettings);
+    upgradeNum.textContent = m(upgrades, decSettings);
+
+    count.textContent = m(clicks, decSettings);
+
+    updateACDisplay();
+});
 decs.addEventListener("input", function () {
   if (this.value === "") return;
   if (Number(this.value) > 50) {
@@ -217,36 +234,82 @@ decs.addEventListener("input", function () {
     this.value = "0";
   }
 });
-(() => {
-    // Function to create a sparkle at a given position
-    function createSparkle(x, y) {
-        const sparkle = document.createElement('div');
-        sparkle.className = 'sparkle';
 
-        // Style directly via sparkles.style
-        sparkle.style.left = `${x}px`;
-        sparkle.style.top = `${y}px`;
-        sparkle.style.background = 'radial-gradient(circle, #ffe605, rgba(255,255,0,0))';
-        sparkle.style.width = `${Math.random() * 8 + 4}px`;
-        sparkle.style.height = sparkle.style.width;
+
+(() => {
+    let lastSparkle = 0;
+
+    const sparkleDelay = 3;
+    const maxSparkles = 80;
+    const sparkleLifetime = 2000;
+
+    function createSparkle(x, y) {
+        const sparkle = document.createElement("div");
+
+        sparkle.className = "mouse-sparkle";
+
+        const size = Math.random() * 15 + 10;
+
+        Object.assign(sparkle.style, {
+            position: "fixed",
+            left: `${x}px`,
+            top: `${y}px`,
+            width: `${size}px`,
+            height: `${size}px`,
+            background: "radial-gradient(circle, #ffe605, transparent)",
+            borderRadius: "50%",
+            pointerEvents: "none",
+            zIndex: "99999",
+            opacity: "1",
+            transform: "scale(1)",
+            transition: `opacity ${sparkleLifetime}ms ease-out, transform ${sparkleLifetime}ms ease-out`
+        });
 
         document.body.appendChild(sparkle);
 
-        // Remove sparkle after animation ends
-        sparkle.addEventListener('animationend', () => {
-            sparkle.remove();
+        // Guaranteed removal
+        requestAnimationFrame(() => {
+            sparkle.style.opacity = "0";
+            sparkle.style.transform = "scale(0)";
         });
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, sparkleLifetime);
+
+        // Limit the number of mouse sparkles
+        const allSparkles = document.querySelectorAll(".mouse-sparkle");
+
+        if (allSparkles.length > maxSparkles) {
+            allSparkles[0].remove();
+        }
     }
 
-    // Create sparkles on mouse move
-    document.addEventListener('mousemove', (e) => {
-        for (let i = 0; i < 3; i++) {
-            const offsetX = e.clientX + (Math.random() * 20 - 10);
-            const offsetY = e.clientY + (Math.random() * 20 - 10);
-            createSparkle(offsetX, offsetY);
+    document.addEventListener("mousemove", (e) => {
+        const now = performance.now();
+
+        if (now - lastSparkle < sparkleDelay) return;
+
+        lastSparkle = now;
+
+        createSparkle(
+            e.clientX + (Math.random() * 12 - 0),
+            e.clientY + (Math.random() * 12 - 0)
+        );
+    });
+    window.addEventListener("focus", () => {
+        lastSparkle = 0;
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            lastSparkle = 0;
         }
     });
+    document.addEventListener("mouseenter", () => {
+        lastSparkle = 0;
+    });
 })();
+
 let effectC = localStorage.getItem("effectColor") || "red";
 selectEColor.value = effectC;
 effect.src = `effects/beginner effects/${effectC}.gif`;
@@ -360,7 +423,6 @@ function saveAvatarType() {
     localStorage.setItem("avatarType", avatarType);
     box.src = getAvatarPath(tShirtColor, avatarType);
 }
-
 selectTSColor.addEventListener("change", saveTShirtC);
 selectAvt.addEventListener("change", saveAvatarType);
 box.src = getAvatarPath(tShirtColor, avatarType);
@@ -376,13 +438,191 @@ infoBtn.addEventListener("click", function () {
 closeInfoBtn.addEventListener("click", function () {
     infoMenu.classList.remove("show");
 });
-/* © 2026 @web-super-coder. All Rights Reserved.
+let html = document.getElementsByTagName("html")[0];
+let bgChoose1 = document.getElementById("bgColor1");
+let bgChoose2 = document.getElementById("bgColor2");
+let bgSave1 = localStorage.getItem("bgColor1") || "red";
+let bgSave2 = localStorage.getItem("bgColor2") || "blue";
+bgChoose1.value = bgSave1;
+bgChoose2.value = bgSave2;
+html.style.backgroundImage = `linear-gradient(270deg,${bgSave1}, ${bgSave2})`;
+function changeColorBG() {
+    let color1 = bgChoose1.value;
+    let color2 = bgChoose2.value;
+    html.style.backgroundImage = `linear-gradient(270deg,${color1}, ${color2})`;
+    localStorage.setItem("bgColor1", color1);
+    localStorage.setItem("bgColor2", color2);
+}
+window.changeColorBG = changeColorBG;
+decs.value = decSettings
+//open menu
 
-      This game contains original content created by
-      @web-super-coder, as well as certain AI-assisted
-      materials.
+let openMBtn = document.getElementById("settingsArrow");
+let isAnimatingBMg = false;
 
-      Original content is protected by applicable
-      copyright laws. Third-party materials remain
-      subject to their respective licenses and rights.
-*/
+openMBtn.addEventListener("click", function() {
+    if(isAnimatingBMg) return;
+    isAnimatingBMg = true;
+    if(buyMenu.classList.contains("closed")) {
+        buyMenu.classList.remove("closed");
+        buyMenu.classList.add("openA");
+        openMBtn.classList.remove("bounce2", "bounce2S");
+        openMBtn.classList.add("bounce1");
+        openMBtn.classList.add("bounce2S");
+    } else if(buyMenu.classList.contains("open")) {
+        buyMenu.classList.remove("open");
+        buyMenu.classList.add("closedA");
+        openMBtn.classList.remove("bounce1", "bounce1S");
+        openMBtn.classList.add("bounce2");
+        openMBtn.classList.add("bounce1S");
+    } else {
+        isAnimatingBMg = false;
+    }
+});
+
+buyMenu.addEventListener("animationend", function(e) {
+    if(e.target !== buyMenu) return;
+    if(e.animationName === "openMenu") {
+        buyMenu.classList.remove("openA");
+        buyMenu.classList.add("open");
+        isAnimatingBMg = false;
+    }
+    if(e.animationName === "closeMenu") {
+        buyMenu.classList.remove("closedA");
+        buyMenu.classList.add("closed");
+        isAnimatingBMg = false;
+    }
+});
+
+const amountAC = document.getElementById("amountAC");
+const buyAC = document.getElementById("buyAC");
+
+// Load saved data
+let autoclickers =
+    Number(localStorage.getItem("autoclickers")) || 0;
+
+let acPriceMultiplier =
+    Number(localStorage.getItem("acPriceMultiplier")) || 100;
+
+// Display elements (create these in HTML below)
+const acNumDisplay = document.getElementById("acNum");
+const acPriceDisplay = document.getElementById("acPrice");
+
+// Initial display
+function updateACDisplay() {
+    if (acNumDisplay) {
+        acNumDisplay.textContent = m(autoclickers, decSettings);
+    }
+
+    if (acPriceDisplay) {
+        if (!amountAC.value || Number(amountAC.value) === 0) {
+          return;
+        }
+        const amount = Math.max(0, Number(amountAC.value) || 0);
+        acPriceDisplay.textContent =
+            m(Math.floor(amount * acPriceMultiplier), decSettings);
+    }
+}
+
+// Save AutoClicker data
+function saveAC() {
+    localStorage.setItem("autoclickers", autoclickers);
+    localStorage.setItem("acPriceMultiplier", acPriceMultiplier);
+}
+
+// Validate amount input
+amountAC.addEventListener("input", function() {
+    let value = Number(this.value);
+
+    if (value > 1000000000) {
+        this.value = "1000000000";
+    }
+
+    if (value < 0) {
+        this.value = "0";
+    }
+
+    updateACDisplay();
+});
+
+// Prevent invalid number characters
+amountAC.addEventListener("keydown", function(event) {
+    if (
+        ["e", "E", "+", "-", ".", ","].includes(event.key)
+    ) {
+        event.preventDefault();
+    }
+});
+
+// Purchase AutoClickers
+buyAC.addEventListener("click", function() {
+
+    const amount = Number(amountAC.value);
+
+    // Validate purchase amount
+    if (
+        !Number.isSafeInteger(amount) ||
+        amount <= 0 ||
+        amount > 1000000000
+    ) {
+        return;
+    }
+
+    const price = Math.floor(amount * acPriceMultiplier);
+
+    // Prevent unsafe prices
+    if (!Number.isSafeInteger(price) || price <= 0) {
+        return;
+    }
+
+    // Check balance
+    if (clicks < price) {
+        return;
+    }
+
+    // Purchase
+    clicks -= price;
+    autoclickers += amount;
+
+    // Increase next purchase price
+    acPriceMultiplier *= 1.2;
+
+    // Update game
+    count.textContent = m(clicks, decSettings);
+
+    saveClicks();
+    saveAC();
+
+    updateACDisplay();
+
+    amountAC.value = "";
+});
+let isAfk = false;
+let lastActivity = Date.now();
+
+// Detect user activity
+document.addEventListener("mousemove", () => lastActivity = Date.now());
+document.addEventListener("keydown", () => lastActivity = Date.now());
+document.addEventListener("click", () => lastActivity = Date.now());
+
+// AFK detection
+setInterval(function() {
+    isAfk = Date.now() - lastActivity > 360000;
+}, 2000);
+
+// AutoClicker production
+setInterval(function() {
+    if (isAfk) return;
+
+    if (autoclickers > 0) {
+        addClicks(autoclickers);
+    }
+}, 1000);
+
+updateACDisplay();
+clicks = 10000000;
+upgrades = 1000000;
+saveUpgrades()
+saveClicks()
+autoclickers = 1000;
+saveAC()
