@@ -457,40 +457,25 @@ window.changeColorBG = changeColorBG;
 decs.value = decSettings
 //open menu
 
-let openMBtn = document.getElementById("settingsArrow");
-let isAnimatingBMg = false;
+// Sidebar menu
+const settingsToggle = document.getElementById("settingsToggle");
 
-openMBtn.addEventListener("click", function() {
-    if(isAnimatingBMg) return;
-    isAnimatingBMg = true;
-    if(buyMenu.classList.contains("closed")) {
-        buyMenu.classList.remove("closed");
-        buyMenu.classList.add("openA");
-        openMBtn.classList.remove("bounce2", "bounce2S");
-        openMBtn.classList.add("bounce1");
-        openMBtn.classList.add("bounce2S");
-    } else if(buyMenu.classList.contains("open")) {
-        buyMenu.classList.remove("open");
-        buyMenu.classList.add("closedA");
-        openMBtn.classList.remove("bounce1", "bounce1S");
-        openMBtn.classList.add("bounce2");
-        openMBtn.classList.add("bounce1S");
-    } else {
-        isAnimatingBMg = false;
-    }
+function setSidebarOpen(open) {
+    buyMenu.classList.toggle("open", open);
+    settingsToggle.setAttribute("aria-expanded", String(open));
+    settingsToggle.setAttribute(
+        "aria-label",
+        open ? "Close settings" : "Open settings"
+    );
+}
+
+settingsToggle.addEventListener("click", () => {
+    setSidebarOpen(!buyMenu.classList.contains("open"));
 });
 
-buyMenu.addEventListener("animationend", function(e) {
-    if(e.target !== buyMenu) return;
-    if(e.animationName === "openMenu") {
-        buyMenu.classList.remove("openA");
-        buyMenu.classList.add("open");
-        isAnimatingBMg = false;
-    }
-    if(e.animationName === "closeMenu") {
-        buyMenu.classList.remove("closedA");
-        buyMenu.classList.add("closed");
-        isAnimatingBMg = false;
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        setSidebarOpen(false);
     }
 });
 
