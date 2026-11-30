@@ -251,7 +251,7 @@ html {
     max-height: 100dvh;
     position: fixed;
     top: 0%;
-    right: -34%;
+    right: -300px;
     opacity:0.7;
     backdrop-filter: blur(15px);
     background-image: linear-gradient(90deg,#2b00ff69,#137cde75);
@@ -620,21 +620,21 @@ html, body {
     left:38%;
 }
 @keyframes openMenu {
-    from { right: -34%; }
+    from { right: -300px; }
     to { right: 0; }
 }
 @keyframes closeMenu {
     from { right: 0; }
-    to { right: -34%; }
+    to { right: -300px; }
 }
 #buyMenu.open {
-    top: 0%;
-    right: 0%;
+    top: 0;
+    right: 0;
     pointer-events: auto;
 }
 #buyMenu.closed {
-    top: 0%;
-    right: -34%;
+    top: -300px;
+    right: -300px;
     opacity:0.7;
 }
 #buyMenu.openA {
@@ -644,8 +644,8 @@ html, body {
     animation:closeMenu 0.4s linear;
 }
 #buyMenu.closed:hover {
-    top: 0%;
-    right: -30%;
+    top: 0;
+    right: -290px;
     opacity:0.8;
 }
 #settingsArrow {
