@@ -615,3 +615,4 @@ setInterval(function() {
         addClicks(autoclickers);
     }
 }, 1000);
+updateACDisplay()
