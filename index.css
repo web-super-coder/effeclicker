@@ -238,7 +238,7 @@ html {
     right: 45%;
     font-size: 20px;
 }
-.upgradeNum {
+e.upgradeNum {
     top: 14%;
     right: 15%;
     font-size: 20px;
@@ -265,7 +265,6 @@ html {
     overflow-x: hidden;
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
     transition: none !important;
 }
 
